@@ -48,7 +48,8 @@ export default async function HomePage() {
           </h1>
           
           <p className="max-w-2xl text-xl text-gray-600 dark:text-[#c9c0b2] leading-relaxed">
-            Your central hub for technical documentation, guides, and deep-dives.
+            Sample knowledge base built with Sanity + Next.js, populated with
+            public information about LEAP Legal Software, plus demo ideas.
             Find what you need, fast.
           </p>
 

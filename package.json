@@ -9,6 +9,7 @@
     "start": "next start",
     "lint": "eslint",
     "seed": "npx sanity exec scripts/seed_content.ts --with-user-token",
+    "seed:leap": "npx sanity exec scripts/seed_leap_content.ts --with-user-token",
     "studio": "open http://localhost:3000/studio",
     "docs": "open http://localhost:3000/docs",
     "type-check": "tsc --noEmit"

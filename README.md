@@ -67,7 +67,8 @@ project-amber-fence/
 │           ├── postType.ts             # Article schema
 │           └── categoryType.ts         # Category schema
 ├── scripts/
-│   └── seed_content.ts                 # Seeding script (10 categories + articles)
+│   ├── seed_content.ts                 # Seeding script (10 generic categories + articles)
+│   └── seed_leap_content.ts            # LEAP sample + Demo Ideas seeding script
 ├── sanity.config.ts                    # Sanity Studio config
 ├── sanity.cli.ts                       # Sanity CLI config
 └── .env.local                          # Environment variables (not committed)
@@ -102,11 +103,27 @@ NEXT_PUBLIC_SANITY_DATASET="production"
 npx sanity cors add http://localhost:3000 --credentials
 ```
 
-### 4. Seed dummy content (optional)
+### 4. Seed content (optional)
+
+Generic placeholder content:
 
 ```bash
 npm run seed
 ```
+
+Or the LEAP sample knowledge base — 5 categories populated with public
+information about LEAP Legal Software plus 5 clearly-labelled "Demo Ideas"
+categories (concepts, not LEAP features). This replaces the generic seeded
+content in the same run:
+
+```bash
+npx sanity login   # once, with the account that owns the project
+npm run seed:leap
+```
+
+Both scripts are idempotent (deterministic IDs, `createOrReplace`). To revert
+to the generic content, run `npm run seed` again and remove the LEAP
+documents in Studio if needed.
 
 ### 5. Start the dev server
 
@@ -129,7 +146,8 @@ npm run dev
 | `npm run start` | Start production server |
 | `npm run lint` | Run ESLint |
 | `npm run type-check` | Run TypeScript compiler check |
-| `npm run seed` | Populate Sanity with dummy content |
+| `npm run seed` | Populate Sanity with generic dummy content |
+| `npm run seed:leap` | Populate Sanity with the LEAP sample + Demo Ideas content (replaces generic seed) |
 
 ---
 
