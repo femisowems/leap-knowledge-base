@@ -5,118 +5,87 @@
 @theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-brand-50: #fffbeb;
-  --color-brand-100: #fef3c7;
-  --color-brand-200: #fde68a;
-  --color-brand-300: #fcd34d;
-  --color-brand-400: #fbbf24;
-  --color-brand-500: #f59e0b;
-  --color-brand-600: #d97706;
-  --color-brand-700: #b45309;
-  --color-brand-800: #92400e;
-  --color-brand-900: #78350f;
-
-  --radius-xl: 1rem;
-  --radius-2xl: 1.5rem;
+  --color-panel: var(--panel);
+  --color-fill: var(--fill);
+  --color-fill-2: var(--fill-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-muted: var(--muted);
+  --color-muted-2: var(--muted-2);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-/* Light theme (default): warm paper + amber, per approved mockup */
+/* Light theme: flat white, hairline borders, black accent (minimal docs style) */
 :root {
-  --background: #faf7f1;
-  --foreground: #1c1917;
-  --glass-bg: #ffffff;
-  --glass-border: #e7dfd2;
-  --sidebar-bg: rgba(255, 253, 248, 0.92);
-  --sidebar-border: #e7dfd2;
-  --surface: #fffdf8;
-  --surface-border: #e7dfd2;
-  --palette-bg: rgba(255, 253, 248, 0.98);
-  --code-bg: #fffdf8;
+  --background: #ffffff;
+  --foreground: #111111;
+  --panel: #fafaf9;
+  --fill: #f5f5f4;
+  --fill-2: #f7f7f5;
+  --line: #e7e7e4;
+  --line-strong: #c9c9c4;
+  --muted: #5f5f5c;
+  --muted-2: #737373;
+  --faint: #a3a3a3;
+  --accent: #111111;
+  --accent-fg: #ffffff;
+  --pill-bg: #e7f9ee;
+  --pill-fg: #16a34a;
+  --code-bg: #0d0d0d;
   color-scheme: light;
 }
 
-/* Dark theme: warm charcoal + amber, cleaned up to match the light theme */
+/* Dark theme: near-black zinc surfaces, light text */
 [data-theme="dark"] {
-  --background: #131110;
-  --foreground: #f5f0e8;
-  --glass-bg: #1c1815;
-  --glass-border: #2e2822;
-  --sidebar-bg: rgba(23, 20, 18, 0.92);
-  --sidebar-border: #2a2521;
-  --surface: #1d1916;
-  --surface-border: #332c26;
-  --palette-bg: rgba(23, 20, 18, 0.98);
-  --code-bg: #1a1613;
+  --background: #09090b;
+  --foreground: #fafafa;
+  --panel: #0c0c0e;
+  --fill: #1a1a1e;
+  --fill-2: #141417;
+  --line: #252529;
+  --line-strong: #3f3f46;
+  --muted: #a1a1aa;
+  --muted-2: #8b8b93;
+  --faint: #63636b;
+  --accent: #fafafa;
+  --accent-fg: #09090b;
+  --pill-bg: rgba(22, 163, 74, 0.16);
+  --pill-fg: #4ade80;
+  --code-bg: #0d0d0d;
   color-scheme: dark;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 ::selection {
-  background: #fde68a;
-  color: #78350f;
-}
-
-[data-theme="dark"] ::selection {
-  background: rgba(245, 158, 11, 0.35);
-  color: #fffbeb;
-}
-
-.glass {
-  background: var(--glass-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--glass-border);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
-}
-
-[data-theme="light"] .glass {
-  box-shadow: 0 8px 32px 0 rgba(120, 80, 20, 0.08);
-}
-
-[data-theme="dark"] .glass {
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 8px 20px rgba(0, 0, 0, 0.25);
+  background: var(--accent);
+  color: var(--accent-fg);
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.8s ease-out forwards;
+  animation: fadeIn 0.5s ease-out forwards;
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-.gradient-text {
-  background: linear-gradient(135deg, var(--color-brand-400), var(--color-brand-600));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Shiki dual-theme output (defaultColor: false) */
-.shiki,
-.shiki span {
-  color: var(--shiki-light);
-  font-style: var(--shiki-light-font-style);
-  font-weight: var(--shiki-light-font-weight);
-  text-decoration: var(--shiki-light-text-decoration);
-}
-
-[data-theme="dark"] .shiki,
-[data-theme="dark"] .shiki span {
-  color: var(--shiki-dark);
-  font-style: var(--shiki-dark-font-style);
-  font-weight: var(--shiki-dark-font-weight);
-  text-decoration: var(--shiki-dark-text-decoration);
-}
-
+/* Terminal-style code blocks (always near-black, both themes) */
 .shiki {
   background-color: transparent !important;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.7;
 }

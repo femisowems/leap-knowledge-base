@@ -1,13 +1,28 @@
 import { client } from '@/sanity/lib/client'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { Icon, categoryIcon } from '@/components/icons'
 
 interface CategoryPageProps {
   params: Promise<{ category: string }>
 }
 
-async function getCategoryData(slug: string) {
-  return client.fetch(`
+interface CategoryData {
+  _id: string
+  title: string
+  description?: string
+  slug: string
+  articles: {
+    _id: string
+    title: string
+    slug: string
+    body?: unknown
+  }[]
+}
+
+async function getCategoryData(slug: string): Promise<CategoryData | null> {
+  return client.fetch(
+    `
     *[_type == "category" && slug.current == $slug][0] {
       _id,
       title,
@@ -17,11 +32,12 @@ async function getCategoryData(slug: string) {
         _id,
         title,
         "slug": slug.current,
-        _createdAt,
         body
       }
     }
-  `, { slug })
+  `,
+    { slug }
+  )
 }
 
 export default async function CategoryPage({ params }: CategoryPageProps) {
@@ -30,46 +46,58 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
   if (!category) return notFound()
 
-  return (
-    <div className="animate-fade-in">
-      <nav className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-stone-500 dark:text-[#a89f93] mb-12">
-        <Link href="/docs" className="hover:text-brand-700 dark:hover:text-brand-500 transition-colors">Docs</Link>
-        <span>/</span>
-        <span className="text-stone-600 dark:text-[#8a7f70]">{category.title}</span>
-      </nav>
+  const label = category.title.replace(/^Demo Ideas:\s*/, '')
+  const isDemo = category.title.startsWith('Demo Ideas')
 
-      <header className="mb-16">
-        <span className="px-3 py-1 rounded-full bg-brand-500/10 text-brand-700 dark:text-brand-500 text-xs font-bold uppercase tracking-widest mb-6 inline-block">
-          {category.articles.length} {category.articles.length === 1 ? 'Article' : 'Articles'}
+  return (
+    <div className="animate-fade-in max-w-[760px]">
+      <header className="mb-10">
+        <span className="w-11 h-11 rounded-[10px] bg-fill flex items-center justify-center text-muted mb-5">
+          <Icon name={categoryIcon(category.slug)} size={20} />
         </span>
-        <h1 className="text-5xl font-black mb-4">{category.title}</h1>
-        {category.description && (
-          <p className="text-xl text-stone-600 dark:text-[#c9c0b2] leading-relaxed max-w-2xl">{category.description}</p>
+        {isDemo && (
+          <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-faint mb-2">
+            Demo Ideas
+          </p>
         )}
+        <h1 className="text-[34px] sm:text-[40px] font-extrabold leading-[1.12] tracking-tight">
+          {label}
+        </h1>
+        {category.description && (
+          <p className="mt-4 text-[17px] leading-relaxed text-muted-2">
+            {category.description}
+          </p>
+        )}
+        <p className="mt-4 text-[13px] text-faint">
+          {category.articles.length}{' '}
+          {category.articles.length === 1 ? 'article' : 'articles'}
+        </p>
       </header>
 
-      <div className="space-y-4">
-        {category.articles.map((article: any, i: number) => {
-          const wordCount = article.body ? JSON.stringify(article.body).split(/\s+/).length : 0
+      <div className="grid gap-4 sm:grid-cols-2">
+        {category.articles.map((article) => {
+          const wordCount = article.body
+            ? JSON.stringify(article.body).split(/\s+/).length
+            : 0
           const readingTime = Math.max(1, Math.ceil(wordCount / 200))
           return (
             <Link
               key={article._id}
               href={`/docs/${categorySlug}/${article.slug}`}
-              className="flex items-center justify-between p-6 rounded-2xl border border-[#e7dfd2] dark:border-[#2a2521] bg-[#fffdf8] dark:bg-[#1c1815] hover:bg-brand-500/5 hover:border-brand-500/20 transition-all group"
+              className="group relative block rounded-2xl border border-line bg-background p-5 transition-colors hover:border-line-strong"
             >
-              <div className="flex items-center gap-5">
-                <div className="w-10 h-10 rounded-xl bg-brand-500/10 flex items-center justify-center text-brand-700 dark:text-brand-400 font-black text-lg shrink-0 group-hover:bg-brand-500/20 transition-colors">
-                  {i + 1}
-                </div>
-                <div>
-                  <div className="font-semibold text-stone-800 dark:text-[#ede6da] group-hover:text-stone-900 dark:group-hover:text-[#f5f0e8] transition-colors">
-                    {article.title}
-                  </div>
-                  <div className="text-xs text-stone-500 dark:text-[#a89f93] mt-1">{readingTime} min read</div>
-                </div>
-              </div>
-              <span className="text-brand-700 dark:text-brand-500 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all">→</span>
+              <span className="absolute top-5 right-5 text-faint group-hover:text-muted transition-colors">
+                <Icon name="arrowRight" size={16} />
+              </span>
+              <span className="flex items-start gap-3 pr-6">
+                <span className="w-8 h-8 rounded-lg bg-fill flex items-center justify-center text-muted shrink-0">
+                  <Icon name="book" size={15} />
+                </span>
+                <span className="font-semibold text-[15px] leading-snug tracking-tight">
+                  {article.title}
+                </span>
+              </span>
+              <span className="mt-3 block text-xs text-faint">{readingTime} min read</span>
             </Link>
           )
         })}

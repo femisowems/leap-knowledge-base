@@ -1,7 +1,7 @@
 {
-  "name": "project-amber-fence",
+  "name": "leap-knowledge-base",
   "version": "1.0.0",
-  "description": "The Knowledge Vault — a premium documentation hub built with Next.js 15, Sanity CMS, and Tailwind CSS v4.",
+  "description": "LEAP Knowledge Base — sample knowledge base built with Next.js, Sanity CMS, and Tailwind CSS, populated with public information about LEAP Legal Software, plus demo ideas.",
   "private": true,
   "scripts": {
     "dev": "next dev",

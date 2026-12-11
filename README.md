@@ -1,6 +1,8 @@
-# 🔐 The Knowledge Vault
+# 📚 LEAP Knowledge Base
 
-> A premium, production-ready documentation hub built with **Next.js 16**, **Sanity CMS v5**, and **Tailwind CSS v4**.
+> Sample knowledge base built with **Next.js 16**, **Sanity CMS v5**, and **Tailwind CSS v4**, populated with public information about LEAP Legal Software, plus demo ideas.
+>
+> **Live:** https://leap-knowledge-base.vercel.app · **Repo:** https://github.com/femisowems/leap-knowledge-base
 
 ![Next.js](https://img.shields.io/badge/Next.js-16.2-black?logo=next.js)
 ![Sanity](https://img.shields.io/badge/Sanity-5.20-F03E2F?logo=sanity)
@@ -11,13 +13,13 @@
 
 ## ✨ Features
 
-- **Light / Dark Theme** — Warm paper light theme alongside the original dark theme, with a pill toggle in the header and sidebar. First visit follows your system preference (`prefers-color-scheme`); your choice is then remembered in `localStorage`, with no flash of the wrong theme on load. Code blocks use dual Shiki themes so syntax stays readable in both modes
+- **Light / Dark Theme** — Minimal flat docs style (Linear/Vercel-inspired): flat white light theme and near-black zinc dark theme, hairline borders, black accent, Inter type. Moon/sun toggle in the header; first visit follows your system preference (`prefers-color-scheme`), your choice is then remembered in `localStorage`, with no flash of the wrong theme on load. Code blocks are macOS-terminal style (near-black with traffic-light dots) in both modes
 - **⌘K Search Palette** — Instant full-text search across all articles with keyboard navigation
 - **Dynamic Sidebar** — Auto-populated from Sanity CMS with active link highlighting
 - **Rich Content Rendering** — Portable Text with Shiki syntax highlighting and custom callout blocks
 - **Category Pages** — `/docs/[category]` lists all articles in a given collection
 - **Prev / Next Navigation** — Navigate between articles in the same category
-- **Reading Progress Bar** — Ambient amber bar tracks scroll position on article pages
+- **Reading Progress Bar** — Slim accent bar tracks scroll position on article pages
 - **Table of Contents** — Sticky, scroll-spy TOC auto-generated from article headings
 - **Mobile Sidebar** — Fully responsive with a hamburger menu on small screens
 - **Sanity Studio** — Embedded CMS at `/studio` for content management
@@ -28,20 +30,22 @@
 
 The site ships two themes driven by CSS variables in `src/app/globals.css`, switched via a `data-theme` attribute on `<html>`:
 
-- **Light** — warm paper background (`#faf7f1`), ink text, cream cards with soft borders, amber accents
-- **Dark** — warm charcoal background (`#131110`), raised `#1c1815` cards with soft shadows, warm taupe muted text (`#c9c0b2` / `#a89f93`), amber accents — cleaned up from the original blue-black palette so both themes read as one family
+- **Light** — flat white background (`#ffffff`), near-black headings (`#111111`), grey body text, light-grey fills (`#f5f5f4`), 1px hairline borders (`#e7e7e4`), black accent, mint-green status pill
+- **Dark** — near-black zinc background (`#09090b`), `#1a1a1e` surfaces, `#252529` borders, light text, white accent
 
-Tailwind's `dark:` variant is bound to `[data-theme="dark"]` (see `@custom-variant` in `globals.css`), so utilities respond to the toggle rather than only the OS setting. An inline script in the root layout resolves the theme before first paint — stored choice first, then system preference — so there's no flash of the wrong theme. Shiki renders code with dual themes (custom amber light theme + Rose Pine Moon for dark).
+No shadows or gradients — surfaces are defined by borders alone. Layout: sticky header with breadcrumb, centred "Ask anything…" search bar, three-column docs grid (sidebar / content / article rail with helpful votes, AI tools, and scroll-spy TOC), italic uppercase sidebar group labels, and icon-chip category cards.
+
+Tailwind's `dark:` variant is bound to `[data-theme="dark"]` (see `@custom-variant` in `globals.css`), so utilities respond to the toggle rather than only the OS setting. An inline script in the root layout resolves the theme before first paint — stored choice first, then system preference — so there's no flash of the wrong theme. Shiki renders code in a single dark terminal theme in both modes.
 
 ---
 
 ## 🗂 Project Structure
 
 ```
-project-amber-fence/
+leap-knowledge-base/
 ├── src/
 │   ├── app/
-│   │   ├── page.tsx                    # Homepage (latest articles)
+│   │   ├── page.tsx                    # Homepage (docs home)
 │   │   ├── docs/
 │   │   │   ├── layout.tsx              # Docs layout with sidebar
 │   │   │   ├── page.tsx                # Docs landing (/docs)
@@ -52,14 +56,19 @@ project-amber-fence/
 │   │   └── studio/[[...index]]/
 │   │       └── page.tsx                # Embedded Sanity Studio
 │   ├── components/
-│   │   ├── Sidebar.tsx                 # Server component sidebar
-│   │   ├── SidebarShell.tsx            # Client shell (mobile + search)
-│   │   ├── SidebarLink.tsx             # Active-aware nav links
+│   │   ├── SiteChrome.tsx              # Server chrome (fetches categories)
+│   │   ├── ChromeShell.tsx             # Header, ask bar, sidebar, footer
+│   │   ├── DocsHome.tsx                # Docs home (hero + category cards)
+│   │   ├── ArticleRail.tsx             # Helpful votes, AI tools, TOC rail
+│   │   ├── CodeBlock.tsx               # Terminal-style code block + copy
+│   │   ├── icons.tsx                   # Inline outline icons
 │   │   ├── SearchPalette.tsx           # ⌘K search modal
-│   │   ├── ThemeToggle.tsx             # Light/dark pill toggle
+│   │   ├── ThemeToggle.tsx             # Light/dark icon toggle
 │   │   ├── PortableTextContent.tsx     # Rich text renderer (Shiki)
 │   │   ├── ReadingProgress.tsx         # Scroll progress bar
-│   │   └── TableOfContents.tsx        # Scroll-spy TOC
+│   │   └── TableOfContents.tsx         # Scroll-spy TOC
+│   ├── lib/
+│   │   └── docs.ts                     # Category types + Sanity query
 │   └── sanity/
 │       ├── lib/client.ts               # Sanity client
 │       └── schemaTypes/
@@ -81,8 +90,8 @@ project-amber-fence/
 ### 1. Clone & install
 
 ```bash
-git clone https://github.com/femisowems/project-amber-fence.git
-cd project-amber-fence
+git clone https://github.com/femisowems/leap-knowledge-base.git
+cd leap-knowledge-base
 npm install
 ```
 
@@ -186,4 +195,4 @@ npm run dev
 
 ## 📄 License
 
-MIT © Project Amber Fence
+MIT © LEAP Knowledge Base
