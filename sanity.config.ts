@@ -5,7 +5,7 @@ import { schema } from './src/sanity/schemaTypes'
 
 export default defineConfig({
   name: 'default',
-  title: 'project-amber-fence',
+  title: 'LEAP Knowledge Base',
 
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!,
   dataset: process.env.NEXT_PUBLIC_SANITY_DATASET!,

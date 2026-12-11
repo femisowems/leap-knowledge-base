@@ -1034,7 +1034,7 @@ const demoCategories: Category[] = [
           {
             heading: 'How it would be built',
             paragraphs: [
-              'Storyblok taxonomy fields powering facets, a search index (Algolia or equivalent) synced by webhook, and recommendation rules in the CMS. This Knowledge Vault demo is a working sketch of the reading experience.'
+              'Storyblok taxonomy fields powering facets, a search index (Algolia or equivalent) synced by webhook, and recommendation rules in the CMS. This LEAP Knowledge Base demo is a working sketch of the reading experience.'
             ]
           },
           {
@@ -1062,7 +1062,7 @@ const demoCategories: Category[] = [
           {
             heading: 'The stack',
             paragraphs: [
-              'Demo idea — honest build notes about this sample site. The Knowledge Vault is a Next.js app with Sanity as the headless CMS: categories and articles are structured documents, rendered as Portable Text with callouts and syntax-highlighted code blocks.'
+              'Demo idea — honest build notes about this sample site. The LEAP Knowledge Base is a Next.js app with Sanity as the headless CMS: categories and articles are structured documents, rendered as Portable Text with callouts and syntax-highlighted code blocks.'
             ]
           },
           {

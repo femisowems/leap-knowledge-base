@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Knowledge Vault Documentation — Project Amber Fence",
+  title: "LEAP Knowledge Base Documentation",
   description:
     "Sample knowledge base built with Sanity + Next.js, populated with public information about LEAP Legal Software, plus demo ideas.",
 };

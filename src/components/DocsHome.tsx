@@ -51,10 +51,10 @@ export async function DocsHome() {
             className="flex items-center justify-center bg-accent text-accent-fg font-extrabold text-[21px] w-11 h-11 rounded-[10px] mb-5"
             aria-hidden="true"
           >
-            K
+            L
           </span>
           <h1 className="text-[34px] sm:text-[40px] font-extrabold leading-[1.12] tracking-tight">
-            Knowledge Vault
+            LEAP Knowledge Base
             <br />
             Documentation
           </h1>

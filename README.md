@@ -1,6 +1,8 @@
-# 🔐 The Knowledge Vault
+# 📚 LEAP Knowledge Base
 
-> A premium, production-ready documentation hub built with **Next.js 16**, **Sanity CMS v5**, and **Tailwind CSS v4**.
+> Sample knowledge base built with **Next.js 16**, **Sanity CMS v5**, and **Tailwind CSS v4**, populated with public information about LEAP Legal Software, plus demo ideas.
+>
+> **Live:** https://leap-knowledge-base.vercel.app · **Repo:** https://github.com/femisowems/leap-knowledge-base
 
 ![Next.js](https://img.shields.io/badge/Next.js-16.2-black?logo=next.js)
 ![Sanity](https://img.shields.io/badge/Sanity-5.20-F03E2F?logo=sanity)
@@ -40,7 +42,7 @@ Tailwind's `dark:` variant is bound to `[data-theme="dark"]` (see `@custom-varia
 ## 🗂 Project Structure
 
 ```
-project-amber-fence/
+leap-knowledge-base/
 ├── src/
 │   ├── app/
 │   │   ├── page.tsx                    # Homepage (docs home)
@@ -88,8 +90,8 @@ project-amber-fence/
 ### 1. Clone & install
 
 ```bash
-git clone https://github.com/femisowems/project-amber-fence.git
-cd project-amber-fence
+git clone https://github.com/femisowems/leap-knowledge-base.git
+cd leap-knowledge-base
 npm install
 ```
 
@@ -193,4 +195,4 @@ npm run dev
 
 ## 📄 License
 
-MIT © Project Amber Fence
+MIT © LEAP Knowledge Base

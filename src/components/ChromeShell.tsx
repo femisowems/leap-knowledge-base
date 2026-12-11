@@ -16,7 +16,7 @@ function LogoTile({ size = 32 }: { size?: number }) {
       style={{ width: size, height: size, borderRadius: size * 0.25, fontSize: size * 0.47 }}
       aria-hidden="true"
     >
-      K
+      L
     </span>
   )
 }
@@ -174,7 +174,7 @@ export function ChromeShell({
           <Link href="/" className="flex items-center gap-2.5 shrink-0">
             <LogoTile />
             <span className="leading-none">
-              <span className="block font-bold text-[16px] tracking-tight">Knowledge Vault</span>
+              <span className="block font-bold text-[16px] tracking-tight">LEAP Knowledge Base</span>
               <span className="block text-[8.5px] font-semibold tracking-[0.18em] text-faint mt-[3px]">
                 SAMPLE KNOWLEDGE BASE
               </span>
@@ -262,7 +262,7 @@ export function ChromeShell({
               <Link href="/" className="flex items-center gap-2.5">
                 <LogoTile />
                 <span className="leading-none">
-                  <span className="block font-bold text-[16px] tracking-tight">Knowledge Vault</span>
+                  <span className="block font-bold text-[16px] tracking-tight">LEAP Knowledge Base</span>
                   <span className="block text-[8.5px] font-semibold tracking-[0.18em] text-faint mt-[3px]">
                     SAMPLE KNOWLEDGE BASE
                   </span>
@@ -298,7 +298,7 @@ export function ChromeShell({
             ))}
           </div>
           <p className="mt-12 pt-6 border-t border-line text-xs text-faint">
-            © {new Date().getFullYear()} Knowledge Vault · Sample knowledge base
+            © {new Date().getFullYear()} LEAP Knowledge Base · Sample knowledge base
           </p>
         </div>
       </footer>
