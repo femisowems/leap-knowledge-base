@@ -1,7 +1,7 @@
 import { client } from '@/sanity/lib/client'
 import { PortableTextContent } from '@/components/PortableTextContent'
 import { ReadingProgress } from '@/components/ReadingProgress'
-import { TableOfContents } from '@/components/TableOfContents'
+import { ArticleRail } from '@/components/ArticleRail'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
@@ -9,11 +9,34 @@ interface ArticlePageProps {
   params: Promise<{ category: string; slug: string }>
 }
 
-async function getArticleWithSiblings(slug: string) {
-  // Fetch current article + its category siblings for prev/next
-  const article = await client.fetch(`
+interface Block {
+  _type?: string
+  style?: string
+  children?: { text?: string }[]
+  text?: string
+}
+
+interface Article {
+  title: string
+  slug: string
+  _createdAt: string
+  _updatedAt: string
+  body?: Block[]
+  category?: {
+    title: string
+    slug: string
+    siblings: { title: string; slug: string }[]
+  }
+}
+
+async function getArticleWithSiblings(slug: string): Promise<Article | null> {
+  return client.fetch(
+    `
     *[_type == "post" && slug.current == $slug][0] {
-      ...,
+      title,
+      _createdAt,
+      _updatedAt,
+      body,
       "slug": slug.current,
       "category": category-> {
         title,
@@ -24,8 +47,21 @@ async function getArticleWithSiblings(slug: string) {
         }
       }
     }
-  `, { slug })
-  return article
+  `,
+    { slug }
+  )
+}
+
+function plainText(body: Block[] | undefined): string {
+  if (!body) return ''
+  return body
+    .map((b) => {
+      if (b._type === 'block') return b.children?.map((c) => c.text ?? '').join('') ?? ''
+      if (b._type === 'callout') return b.text ?? ''
+      return ''
+    })
+    .filter(Boolean)
+    .join('\n\n')
 }
 
 export default async function ArticlePage({ params }: ArticlePageProps) {
@@ -34,98 +70,99 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   if (!article) return notFound()
 
-  const wordCount = article.body ? JSON.stringify(article.body).split(/\s+/).length : 0
+  const text = plainText(article.body)
+  const wordCount = text.split(/\s+/).filter(Boolean).length
   const readingTime = Math.max(1, Math.ceil(wordCount / 200))
 
-  // Prev/Next from category siblings
+  // Lede: first normal paragraph, if it reads like an intro
+  const firstParagraph = article.body?.find(
+    (b) => b._type === 'block' && (!b.style || b.style === 'normal')
+  )
+  const lede = firstParagraph?.children?.map((c) => c.text ?? '').join('') ?? ''
+
   const siblings = article.category?.siblings ?? []
-  const currentIndex = siblings.findIndex((s: any) => s.slug === article.slug)
+  const currentIndex = siblings.findIndex((s) => s.slug === article.slug)
   const prev = currentIndex > 0 ? siblings[currentIndex - 1] : null
-  const next = currentIndex < siblings.length - 1 ? siblings[currentIndex + 1] : null
+  const next = currentIndex >= 0 && currentIndex < siblings.length - 1 ? siblings[currentIndex + 1] : null
   const categorySlug = article.category?.slug
+  const categoryLabel = article.category?.title.replace(/^Demo Ideas:\s*/, '')
 
   return (
     <>
       <ReadingProgress />
 
-      <div className="flex gap-12">
-        {/* Main content */}
-        <article className="flex-1 min-w-0 animate-fade-in">
-          {/* Breadcrumbs */}
-          <nav className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-stone-500 dark:text-[#a89f93] mb-12">
-            <Link href="/docs" className="hover:text-brand-700 dark:hover:text-brand-500 transition-colors">Docs</Link>
-            <span>/</span>
-            {categorySlug && (
-              <>
-                <Link href={`/docs/${categorySlug}`} className="hover:text-brand-700 dark:hover:text-brand-500 transition-colors capitalize">
-                  {article.category?.title}
-                </Link>
-                <span>/</span>
-              </>
-            )}
-            <span className="text-stone-600 dark:text-[#8a7f70] truncate max-w-[200px]">{article.title}</span>
-          </nav>
-
-          {/* Header */}
-          <header className="mb-16">
+      <div className="flex gap-12 xl:gap-16">
+        <article className="flex-1 min-w-0 max-w-[740px] animate-fade-in">
+          <header className="mb-10">
             {categorySlug && (
               <Link
                 href={`/docs/${categorySlug}`}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-500/10 text-brand-700 dark:text-brand-400 text-xs font-bold uppercase tracking-widest mb-6 hover:bg-brand-500/20 transition-colors"
+                className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-faint hover:text-muted transition-colors"
               >
-                {article.category?.title}
+                {article.category?.title.startsWith('Demo Ideas')
+                  ? `Demo Ideas · ${categoryLabel}`
+                  : categoryLabel}
               </Link>
             )}
-            <h1 className="text-5xl font-black mb-6 leading-tight">{article.title}</h1>
-            <div className="flex items-center gap-6 text-sm text-stone-500 dark:text-[#a89f93] font-medium">
-              <div className="flex items-center gap-2 text-brand-700 dark:text-brand-500">
-                <span>⏱</span>
-                {readingTime} min read
-              </div>
-              <div>Published {new Date(article._createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</div>
-            </div>
+            <h1 className="mt-3 text-[34px] sm:text-[40px] font-extrabold leading-[1.12] tracking-tight">
+              {article.title}
+            </h1>
+            {lede && (
+              <p className="mt-4 text-[17px] leading-relaxed text-muted-2">{lede}</p>
+            )}
+            <p className="mt-5 text-[13px] text-faint">
+              {readingTime} min read · Published{' '}
+              {new Date(article._createdAt).toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+              })}
+            </p>
           </header>
 
-          {/* Body */}
           <div className="docs-content">
             <PortableTextContent value={article.body} />
           </div>
 
           {/* Prev / Next */}
-          <nav className="mt-24 pt-12 border-t border-[#e7dfd2] dark:border-[#2a2521] grid grid-cols-2 gap-4">
+          <nav className="mt-16 pt-8 border-t border-line grid grid-cols-1 sm:grid-cols-2 gap-4">
             {prev ? (
               <Link
                 href={`/docs/${categorySlug}/${prev.slug}`}
-                className="group flex flex-col gap-1 p-5 rounded-2xl border border-[#e7dfd2] dark:border-[#2a2521] hover:border-brand-500/20 hover:bg-brand-500/5 transition-all"
+                className="group block rounded-2xl border border-line p-5 transition-colors hover:border-line-strong"
               >
-                <span className="text-xs text-stone-500 dark:text-[#a89f93] font-bold uppercase tracking-widest group-hover:text-brand-700 dark:group-hover:text-brand-500 transition-colors">← Previous</span>
-                <span className="font-semibold text-stone-700 dark:text-[#d6cec2] group-hover:text-stone-900 dark:group-hover:text-[#f5f0e8] transition-colors">{prev.title}</span>
+                <span className="block text-[10.5px] font-bold uppercase tracking-[0.1em] text-faint">
+                  ← Previous
+                </span>
+                <span className="mt-1.5 block font-bold text-[15px] tracking-tight">
+                  {prev.title}
+                </span>
               </Link>
-            ) : <div />}
+            ) : (
+              <div className="hidden sm:block" />
+            )}
 
-            {next ? (
+            {next && (
               <Link
                 href={`/docs/${categorySlug}/${next.slug}`}
-                className="group flex flex-col gap-1 p-5 rounded-2xl border border-[#e7dfd2] dark:border-[#2a2521] hover:border-brand-500/20 hover:bg-brand-500/5 transition-all text-right ml-auto w-full"
+                className="group block rounded-2xl border border-line p-5 text-right transition-colors hover:border-line-strong sm:col-start-2"
               >
-                <span className="text-xs text-stone-500 dark:text-[#a89f93] font-bold uppercase tracking-widest group-hover:text-brand-700 dark:group-hover:text-brand-500 transition-colors">Next →</span>
-                <span className="font-semibold text-stone-700 dark:text-[#d6cec2] group-hover:text-stone-900 dark:group-hover:text-[#f5f0e8] transition-colors">{next.title}</span>
+                <span className="block text-[10.5px] font-bold uppercase tracking-[0.1em] text-faint">
+                  Next →
+                </span>
+                <span className="mt-1.5 block font-bold text-[15px] tracking-tight">
+                  {next.title}
+                </span>
               </Link>
-            ) : <div />}
+            )}
           </nav>
 
-          {/* Footer */}
-          <footer className="mt-10 flex justify-between items-center text-sm text-stone-600 dark:text-[#8a7f70]">
-            <div>Updated: {new Date(article._updatedAt).toLocaleDateString()}</div>
-            <div className="flex gap-6">
-              <a href="#" className="hover:text-brand-700 dark:hover:text-brand-500 transition-colors">Edit this page</a>
-              <a href="#" className="hover:text-brand-700 dark:hover:text-brand-500 transition-colors">Submit feedback</a>
-            </div>
+          <footer className="mt-8 text-[13px] text-faint">
+            Updated: {new Date(article._updatedAt).toLocaleDateString()}
           </footer>
         </article>
 
-        {/* Table of Contents */}
-        <TableOfContents body={article.body} />
+        <ArticleRail title={article.title} plainText={text} body={article.body} />
       </div>
     </>
   )

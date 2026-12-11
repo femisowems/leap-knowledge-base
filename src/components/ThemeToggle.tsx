@@ -1,6 +1,7 @@
 'use client'
 
 import { useSyncExternalStore } from 'react'
+import { Icon } from './icons'
 
 type Theme = 'light' | 'dark'
 
@@ -30,7 +31,8 @@ function getServerSnapshot(): Theme {
 export function ThemeToggle() {
   const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
 
-  const choose = (next: Theme) => {
+  const toggle = () => {
+    const next: Theme = theme === 'dark' ? 'light' : 'dark'
     document.documentElement.dataset.theme = next
     try {
       localStorage.setItem('theme', next)
@@ -40,26 +42,14 @@ export function ThemeToggle() {
     window.dispatchEvent(new Event('themechange'))
   }
 
-  const buttonClass = (value: Theme) =>
-    `px-3 py-1.5 text-xs rounded-full transition-all ${
-      theme === value
-        ? 'bg-brand-500 text-white dark:text-[#1c1206] font-semibold shadow-sm shadow-brand-500/30'
-        : 'text-stone-500 hover:text-stone-800 dark:text-[#c9c0b2] dark:hover:text-[#e8e0d2]'
-    }`
-
   return (
-    <div
-      className="inline-flex items-center rounded-full border p-0.5"
-      style={{ borderColor: 'var(--surface-border)', background: 'var(--surface)' }}
-      role="group"
-      aria-label="Color theme"
+    <button
+      type="button"
+      onClick={toggle}
+      aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+      className="w-9 h-9 flex items-center justify-center rounded-lg text-muted-2 hover:text-foreground hover:bg-fill transition-colors"
     >
-      <button type="button" className={buttonClass('light')} onClick={() => choose('light')} aria-pressed={theme === 'light'}>
-        Light
-      </button>
-      <button type="button" className={buttonClass('dark')} onClick={() => choose('dark')} aria-pressed={theme === 'dark'}>
-        Dark
-      </button>
-    </div>
+      <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={17} />
+    </button>
   )
 }
