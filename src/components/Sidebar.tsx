@@ -37,11 +37,11 @@ export async function Sidebar() {
       {/* Search trigger */}
       <button
         id="search-trigger"
-        className="w-full flex items-center gap-3 px-3 py-2 mb-4 rounded-xl border border-[#e7dfd2] dark:border-white/5 bg-[#fffdf8] dark:bg-white/[0.02] text-stone-500 dark:text-gray-500 text-sm hover:border-brand-500/30 hover:text-stone-800 dark:hover:text-gray-300 transition-all group"
+        className="w-full flex items-center gap-3 px-3 py-2 mb-4 rounded-xl border border-[#e7dfd2] dark:border-[#332c26] bg-[#fffdf8] dark:bg-[#1d1916] text-stone-500 dark:text-[#a89f93] text-sm hover:border-brand-500/30 hover:text-stone-800 dark:hover:text-[#d6cec2] transition-all group"
       >
         <span>🔍</span>
         <span className="flex-1 text-left">Search...</span>
-        <kbd className="text-xs bg-white dark:bg-white/5 border border-[#e7dfd2] dark:border-white/10 px-1.5 py-0.5 rounded font-mono group-hover:bg-brand-500/10 group-hover:text-brand-700 dark:group-hover:text-brand-400 transition-colors">⌘K</kbd>
+        <kbd className="text-xs bg-white dark:bg-[#262019] border border-[#e7dfd2] dark:border-[#3d342a] px-1.5 py-0.5 rounded font-mono group-hover:bg-brand-500/10 group-hover:text-brand-700 dark:group-hover:text-brand-400 transition-colors">⌘K</kbd>
       </button>
 
       <div className="mb-8">
@@ -72,7 +72,7 @@ export async function Sidebar() {
                 </li>
               ))}
               {category.articles.length === 0 && (
-                <li className="px-3 py-2 text-xs italic text-stone-600 dark:text-gray-600">No articles yet</li>
+                <li className="px-3 py-2 text-xs italic text-stone-600 dark:text-[#8a7f70]">No articles yet</li>
               )}
             </ul>
           </div>

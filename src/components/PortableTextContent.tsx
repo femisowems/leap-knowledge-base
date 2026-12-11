@@ -37,9 +37,9 @@ async function HighlightedCode({ value }: CodeProps) {
   })
 
   return (
-    <div className="my-8 rounded-2xl overflow-hidden shadow-2xl border border-[#e7dfd2] dark:border-white/5 group">
+    <div className="my-8 rounded-2xl overflow-hidden shadow-2xl border border-[#e7dfd2] dark:border-[#2a2521] group">
       {value.filename && (
-        <div className="bg-[#faf7f1] dark:bg-gray-900/50 px-4 py-2 text-xs font-mono text-stone-600 dark:text-gray-400 border-b border-[#e7dfd2] dark:border-white/5 flex justify-between items-center">
+        <div className="bg-[#faf7f1] dark:bg-[#171412] px-4 py-2 text-xs font-mono text-stone-600 dark:text-[#c9c0b2] border-b border-[#e7dfd2] dark:border-[#2a2521] flex justify-between items-center">
           <span>{value.filename}</span>
           <span className="opacity-0 group-hover:opacity-100 transition-opacity">
             {value.language}
@@ -85,10 +85,10 @@ const components: PortableTextComponents = {
   block: {
     h2: ({ children }) => <h2 className="text-3xl font-bold mt-12 mb-6 gradient-text">{children}</h2>,
     h3: ({ children }) => <h3 className="text-2xl font-bold mt-8 mb-4">{children}</h3>,
-    normal: ({ children }) => <p className="mb-6 leading-relaxed text-stone-700 dark:text-gray-400">{children}</p>,
+    normal: ({ children }) => <p className="mb-6 leading-relaxed text-stone-700 dark:text-[#c9c0b2]">{children}</p>,
   },
   list: {
-    bullet: ({ children }) => <ul className="list-disc pl-6 mb-6 space-y-2 text-stone-700 dark:text-gray-400">{children}</ul>,
+    bullet: ({ children }) => <ul className="list-disc pl-6 mb-6 space-y-2 text-stone-700 dark:text-[#c9c0b2]">{children}</ul>,
   },
 }
 

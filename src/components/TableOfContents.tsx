@@ -48,7 +48,7 @@ export function TableOfContents({ body }: TableOfContentsProps) {
 
   return (
     <aside className="hidden xl:block w-56 shrink-0 sticky top-20 self-start max-h-[calc(100vh-5rem)] overflow-y-auto">
-      <p className="text-xs font-bold uppercase tracking-widest text-stone-500 dark:text-gray-500 mb-4">On this page</p>
+      <p className="text-xs font-bold uppercase tracking-widest text-stone-500 dark:text-[#8a7f70] mb-4">On this page</p>
       <nav className="space-y-1">
         {headings.map((h) => (
           <a
@@ -59,7 +59,7 @@ export function TableOfContents({ body }: TableOfContentsProps) {
             } ${
               activeId === h.id
                 ? 'text-brand-700 dark:text-brand-400 font-semibold'
-                : 'text-stone-500 dark:text-gray-500 hover:text-stone-800 dark:hover:text-gray-300'
+                : 'text-stone-500 dark:text-[#a89f93] hover:text-stone-800 dark:hover:text-[#d6cec2]'
             }`}
           >
             {h.text}
