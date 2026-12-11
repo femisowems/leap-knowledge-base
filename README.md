@@ -11,6 +11,7 @@
 
 ## ✨ Features
 
+- **Light / Dark Theme** — Warm paper light theme alongside the original dark theme, with a pill toggle in the header and sidebar. First visit follows your system preference (`prefers-color-scheme`); your choice is then remembered in `localStorage`, with no flash of the wrong theme on load. Code blocks use dual Shiki themes so syntax stays readable in both modes
 - **⌘K Search Palette** — Instant full-text search across all articles with keyboard navigation
 - **Dynamic Sidebar** — Auto-populated from Sanity CMS with active link highlighting
 - **Rich Content Rendering** — Portable Text with Shiki syntax highlighting and custom callout blocks
@@ -20,6 +21,17 @@
 - **Table of Contents** — Sticky, scroll-spy TOC auto-generated from article headings
 - **Mobile Sidebar** — Fully responsive with a hamburger menu on small screens
 - **Sanity Studio** — Embedded CMS at `/studio` for content management
+
+---
+
+## 🎨 Theming
+
+The site ships two themes driven by CSS variables in `src/app/globals.css`, switched via a `data-theme` attribute on `<html>`:
+
+- **Light** — warm paper background (`#faf7f1`), ink text, cream cards with soft borders, amber accents
+- **Dark** — the original near-black theme (`#08080f`) with amber accents
+
+Tailwind's `dark:` variant is bound to `[data-theme="dark"]` (see `@custom-variant` in `globals.css`), so utilities respond to the toggle rather than only the OS setting. An inline script in the root layout resolves the theme before first paint — stored choice first, then system preference — so there's no flash of the wrong theme. Shiki renders code with dual themes (custom amber light theme + Rose Pine Moon for dark).
 
 ---
 
@@ -44,6 +56,7 @@ project-amber-fence/
 │   │   ├── SidebarShell.tsx            # Client shell (mobile + search)
 │   │   ├── SidebarLink.tsx             # Active-aware nav links
 │   │   ├── SearchPalette.tsx           # ⌘K search modal
+│   │   ├── ThemeToggle.tsx             # Light/dark pill toggle
 │   │   ├── PortableTextContent.tsx     # Rich text renderer (Shiki)
 │   │   ├── ReadingProgress.tsx         # Scroll progress bar
 │   │   └── TableOfContents.tsx        # Scroll-spy TOC
@@ -67,7 +80,7 @@ project-amber-fence/
 ### 1. Clone & install
 
 ```bash
-git clone https://github.com/your-username/project-amber-fence.git
+git clone https://github.com/femisowems/project-amber-fence.git
 cd project-amber-fence
 npm install
 ```

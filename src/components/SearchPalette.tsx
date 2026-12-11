@@ -84,53 +84,53 @@ export function SearchPalette({ isOpen, onClose }: SearchPaletteProps) {
     <div className="fixed inset-0 z-[100] flex items-start justify-center pt-[15vh]" onClick={onClose}>
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
       <div
-        className="relative w-full max-w-2xl mx-4 rounded-2xl overflow-hidden shadow-2xl border border-white/10"
-        style={{ background: 'rgba(12,12,20,0.95)' }}
+        className="relative w-full max-w-2xl mx-4 rounded-2xl overflow-hidden shadow-2xl border border-[#e7dfd2] dark:border-white/10"
+        style={{ background: 'var(--palette-bg)' }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Input */}
-        <div className="flex items-center gap-3 px-5 py-4 border-b border-white/5">
-          <span className="text-gray-500 text-lg">🔍</span>
+        <div className="flex items-center gap-3 px-5 py-4 border-b border-[#e7dfd2] dark:border-white/5">
+          <span className="text-stone-500 dark:text-gray-500 text-lg">🔍</span>
           <input
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search articles..."
-            className="flex-1 bg-transparent text-white placeholder-gray-500 outline-none text-lg"
+            className="flex-1 bg-transparent text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder-gray-500 outline-none text-lg"
           />
-          <kbd className="px-2 py-1 rounded-md bg-white/5 text-gray-500 text-xs font-mono">ESC</kbd>
+          <kbd className="px-2 py-1 rounded-md bg-white dark:bg-white/5 border border-[#e7dfd2] dark:border-white/10 text-stone-500 dark:text-gray-500 text-xs font-mono">ESC</kbd>
         </div>
 
         {/* Results */}
         <ul className="max-h-96 overflow-y-auto p-2">
           {results.length === 0 && (
-            <li className="px-4 py-8 text-center text-gray-500 text-sm">No articles found</li>
+            <li className="px-4 py-8 text-center text-stone-500 dark:text-gray-500 text-sm">No articles found</li>
           )}
           {results.map((article, i) => (
             <li key={article._id}>
               <button
                 className={`w-full text-left px-4 py-3 rounded-xl flex items-center gap-4 transition-all ${
-                  i === selected ? 'bg-brand-500/10 text-white' : 'text-gray-400 hover:bg-white/5'
+                  i === selected ? 'bg-brand-100 dark:bg-brand-500/10 text-stone-900 dark:text-white' : 'text-stone-600 dark:text-gray-400 hover:bg-amber-50 dark:hover:bg-white/5'
                 }`}
                 onClick={() => navigate(article)}
                 onMouseEnter={() => setSelected(i)}
               >
-                <span className="w-8 h-8 rounded-lg bg-brand-500/10 flex items-center justify-center text-brand-400 font-bold text-sm shrink-0">
+                <span className="w-8 h-8 rounded-lg bg-brand-500/10 flex items-center justify-center text-brand-700 dark:text-brand-400 font-bold text-sm shrink-0">
                   {article.title.charAt(0)}
                 </span>
                 <div className="flex-1 min-w-0">
                   <div className="font-medium truncate">{article.title}</div>
                   {article.categoryTitle && (
-                    <div className="text-xs text-gray-500 mt-0.5">{article.categoryTitle}</div>
+                    <div className="text-xs text-stone-500 dark:text-gray-500 mt-0.5">{article.categoryTitle}</div>
                   )}
                 </div>
-                <span className="text-gray-600 text-xs shrink-0">↵</span>
+                <span className="text-stone-600 dark:text-gray-600 text-xs shrink-0">↵</span>
               </button>
             </li>
           ))}
         </ul>
 
-        <div className="px-5 py-2 border-t border-white/5 flex gap-4 text-xs text-gray-600">
+        <div className="px-5 py-2 border-t border-[#e7dfd2] dark:border-white/5 flex gap-4 text-xs text-stone-600 dark:text-gray-600">
           <span><kbd className="font-mono">↑↓</kbd> navigate</span>
           <span><kbd className="font-mono">↵</kbd> open</span>
           <span><kbd className="font-mono">esc</kbd> close</span>

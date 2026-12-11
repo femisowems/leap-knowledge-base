@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { client } from '@/sanity/lib/client'
 import { SidebarLink } from './SidebarLink'
 import { SidebarShell } from './SidebarShell'
+import { ThemeToggle } from './ThemeToggle'
 
 async function getSidebarData() {
   return client.fetch(`
@@ -36,12 +37,16 @@ export async function Sidebar() {
       {/* Search trigger */}
       <button
         id="search-trigger"
-        className="w-full flex items-center gap-3 px-3 py-2 mb-8 rounded-xl border border-white/5 bg-white/[0.02] text-gray-500 text-sm hover:border-brand-500/30 hover:text-gray-300 transition-all group"
+        className="w-full flex items-center gap-3 px-3 py-2 mb-4 rounded-xl border border-[#e7dfd2] dark:border-white/5 bg-[#fffdf8] dark:bg-white/[0.02] text-stone-500 dark:text-gray-500 text-sm hover:border-brand-500/30 hover:text-stone-800 dark:hover:text-gray-300 transition-all group"
       >
         <span>🔍</span>
         <span className="flex-1 text-left">Search...</span>
-        <kbd className="text-xs bg-white/5 px-1.5 py-0.5 rounded font-mono group-hover:bg-brand-500/10 group-hover:text-brand-400 transition-colors">⌘K</kbd>
+        <kbd className="text-xs bg-white dark:bg-white/5 border border-[#e7dfd2] dark:border-white/10 px-1.5 py-0.5 rounded font-mono group-hover:bg-brand-500/10 group-hover:text-brand-700 dark:group-hover:text-brand-400 transition-colors">⌘K</kbd>
       </button>
+
+      <div className="mb-8">
+        <ThemeToggle />
+      </div>
 
       {/* Docs home */}
       <div className="mb-8">
@@ -54,7 +59,7 @@ export async function Sidebar() {
           <div key={category._id}>
             <Link
               href={`/docs/${category.slug}`}
-              className="text-xs font-bold uppercase tracking-widest text-brand-500 mb-3 px-2 block hover:text-brand-400 transition-colors"
+              className="text-xs font-bold uppercase tracking-widest text-brand-700 dark:text-brand-500 mb-3 px-2 block hover:text-brand-700 dark:hover:text-brand-400 transition-colors"
             >
               {category.title}
             </Link>
@@ -67,7 +72,7 @@ export async function Sidebar() {
                 </li>
               ))}
               {category.articles.length === 0 && (
-                <li className="px-3 py-2 text-xs italic text-gray-600">No articles yet</li>
+                <li className="px-3 py-2 text-xs italic text-stone-600 dark:text-gray-600">No articles yet</li>
               )}
             </ul>
           </div>

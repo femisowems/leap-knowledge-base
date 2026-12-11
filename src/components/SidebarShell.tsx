@@ -32,7 +32,7 @@ export function SidebarShell({ children }: { children: React.ReactNode }) {
     <>
       {/* Mobile hamburger */}
       <button
-        className="xl:hidden fixed top-4 left-4 z-50 w-10 h-10 flex items-center justify-center rounded-xl bg-brand-500/10 border border-brand-500/20 text-brand-400"
+        className="xl:hidden fixed top-4 left-4 z-50 w-10 h-10 flex items-center justify-center rounded-xl bg-brand-500/10 border border-brand-500/20 text-brand-700 dark:text-brand-400"
         onClick={() => setMobileOpen((o) => !o)}
         aria-label="Toggle menu"
       >
