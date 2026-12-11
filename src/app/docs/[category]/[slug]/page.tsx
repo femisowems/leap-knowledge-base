@@ -52,18 +52,18 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         {/* Main content */}
         <article className="flex-1 min-w-0 animate-fade-in">
           {/* Breadcrumbs */}
-          <nav className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gray-500 mb-12">
-            <Link href="/docs" className="hover:text-brand-500 transition-colors">Docs</Link>
+          <nav className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-stone-500 dark:text-gray-500 mb-12">
+            <Link href="/docs" className="hover:text-brand-700 dark:hover:text-brand-500 transition-colors">Docs</Link>
             <span>/</span>
             {categorySlug && (
               <>
-                <Link href={`/docs/${categorySlug}`} className="hover:text-brand-500 transition-colors capitalize">
+                <Link href={`/docs/${categorySlug}`} className="hover:text-brand-700 dark:hover:text-brand-500 transition-colors capitalize">
                   {article.category?.title}
                 </Link>
                 <span>/</span>
               </>
             )}
-            <span className="text-gray-600 truncate max-w-[200px]">{article.title}</span>
+            <span className="text-stone-600 dark:text-gray-600 truncate max-w-[200px]">{article.title}</span>
           </nav>
 
           {/* Header */}
@@ -71,14 +71,14 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             {categorySlug && (
               <Link
                 href={`/docs/${categorySlug}`}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-500/10 text-brand-400 text-xs font-bold uppercase tracking-widest mb-6 hover:bg-brand-500/20 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-500/10 text-brand-700 dark:text-brand-400 text-xs font-bold uppercase tracking-widest mb-6 hover:bg-brand-500/20 transition-colors"
               >
                 {article.category?.title}
               </Link>
             )}
             <h1 className="text-5xl font-black mb-6 leading-tight">{article.title}</h1>
-            <div className="flex items-center gap-6 text-sm text-gray-500 font-medium">
-              <div className="flex items-center gap-2 text-brand-500">
+            <div className="flex items-center gap-6 text-sm text-stone-500 dark:text-gray-500 font-medium">
+              <div className="flex items-center gap-2 text-brand-700 dark:text-brand-500">
                 <span>⏱</span>
                 {readingTime} min read
               </div>
@@ -92,34 +92,34 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           </div>
 
           {/* Prev / Next */}
-          <nav className="mt-24 pt-12 border-t border-white/5 grid grid-cols-2 gap-4">
+          <nav className="mt-24 pt-12 border-t border-[#e7dfd2] dark:border-white/5 grid grid-cols-2 gap-4">
             {prev ? (
               <Link
                 href={`/docs/${categorySlug}/${prev.slug}`}
-                className="group flex flex-col gap-1 p-5 rounded-2xl border border-white/5 hover:border-brand-500/20 hover:bg-brand-500/5 transition-all"
+                className="group flex flex-col gap-1 p-5 rounded-2xl border border-[#e7dfd2] dark:border-white/5 hover:border-brand-500/20 hover:bg-brand-500/5 transition-all"
               >
-                <span className="text-xs text-gray-500 font-bold uppercase tracking-widest group-hover:text-brand-500 transition-colors">← Previous</span>
-                <span className="font-semibold text-gray-300 group-hover:text-white transition-colors">{prev.title}</span>
+                <span className="text-xs text-stone-500 dark:text-gray-500 font-bold uppercase tracking-widest group-hover:text-brand-700 dark:group-hover:text-brand-500 transition-colors">← Previous</span>
+                <span className="font-semibold text-stone-700 dark:text-gray-300 group-hover:text-stone-900 dark:group-hover:text-white transition-colors">{prev.title}</span>
               </Link>
             ) : <div />}
 
             {next ? (
               <Link
                 href={`/docs/${categorySlug}/${next.slug}`}
-                className="group flex flex-col gap-1 p-5 rounded-2xl border border-white/5 hover:border-brand-500/20 hover:bg-brand-500/5 transition-all text-right ml-auto w-full"
+                className="group flex flex-col gap-1 p-5 rounded-2xl border border-[#e7dfd2] dark:border-white/5 hover:border-brand-500/20 hover:bg-brand-500/5 transition-all text-right ml-auto w-full"
               >
-                <span className="text-xs text-gray-500 font-bold uppercase tracking-widest group-hover:text-brand-500 transition-colors">Next →</span>
-                <span className="font-semibold text-gray-300 group-hover:text-white transition-colors">{next.title}</span>
+                <span className="text-xs text-stone-500 dark:text-gray-500 font-bold uppercase tracking-widest group-hover:text-brand-700 dark:group-hover:text-brand-500 transition-colors">Next →</span>
+                <span className="font-semibold text-stone-700 dark:text-gray-300 group-hover:text-stone-900 dark:group-hover:text-white transition-colors">{next.title}</span>
               </Link>
             ) : <div />}
           </nav>
 
           {/* Footer */}
-          <footer className="mt-10 flex justify-between items-center text-sm text-gray-600">
+          <footer className="mt-10 flex justify-between items-center text-sm text-stone-600 dark:text-gray-600">
             <div>Updated: {new Date(article._updatedAt).toLocaleDateString()}</div>
             <div className="flex gap-6">
-              <a href="#" className="hover:text-brand-500 transition-colors">Edit this page</a>
-              <a href="#" className="hover:text-brand-500 transition-colors">Submit feedback</a>
+              <a href="#" className="hover:text-brand-700 dark:hover:text-brand-500 transition-colors">Edit this page</a>
+              <a href="#" className="hover:text-brand-700 dark:hover:text-brand-500 transition-colors">Submit feedback</a>
             </div>
           </footer>
         </article>

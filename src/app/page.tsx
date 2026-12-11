@@ -1,5 +1,6 @@
 import { client } from '@/sanity/lib/client';
-import Link from 'next/link';
+import Link from 'next/link'
+import { ThemeToggle } from '@/components/ThemeToggle';
 
 async function getPosts() {
   try {
@@ -29,13 +30,16 @@ export default async function HomePage() {
 
       <main className="relative z-10 max-w-7xl mx-auto px-6 pt-24 pb-32">
         <header className="mb-20 animate-fade-in">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-12 h-12 rounded-xl bg-brand-500 flex items-center justify-center shadow-lg shadow-brand-500/20">
-              <span className="text-white font-bold text-2xl">A</span>
+          <div className="flex items-center justify-between gap-3 mb-6">
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 rounded-xl bg-brand-500 flex items-center justify-center shadow-lg shadow-brand-500/20">
+                <span className="text-white font-bold text-2xl">A</span>
+              </div>
+              <h2 className="text-sm font-semibold tracking-widest uppercase text-brand-700 dark:text-brand-400">
+                Project Amber Fence
+              </h2>
             </div>
-            <h2 className="text-sm font-semibold tracking-widest uppercase text-brand-600 dark:text-brand-400">
-              Project Amber Fence
-            </h2>
+            <ThemeToggle />
           </div>
           
           <h1 className="text-6xl md:text-8xl font-black tracking-tight mb-8">
@@ -57,7 +61,7 @@ export default async function HomePage() {
             </Link>
             <Link 
               href="/studio" 
-              className="px-8 py-4 bg-white/5 hover:bg-white/10 border border-white/10 text-gray-700 dark:text-gray-300 font-bold rounded-2xl transition-all hover:scale-105 active:scale-95"
+              className="px-8 py-4 bg-white dark:bg-white/5 hover:bg-amber-50 dark:hover:bg-white/10 border border-[#e7dfd2] dark:border-white/10 text-gray-700 dark:text-gray-300 font-bold rounded-2xl transition-all hover:scale-105 active:scale-95"
             >
               Open Studio
             </Link>
@@ -65,7 +69,7 @@ export default async function HomePage() {
         </header>
 
         <div className="mb-8">
-          <h2 className="text-xs font-bold uppercase tracking-widest text-brand-500 mb-2">Latest Articles</h2>
+          <h2 className="text-xs font-bold uppercase tracking-widest text-brand-700 dark:text-brand-500 mb-2">Latest Articles</h2>
           <p className="text-gray-500 dark:text-gray-400 text-sm">Dive into recently published guides and technical references.</p>
         </div>
         <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -78,16 +82,16 @@ export default async function HomePage() {
                 style={{ animationDelay: `${index * 100}ms` }}
               >
                 <div className="h-48 rounded-2xl bg-gradient-to-br from-brand-100 to-brand-50 dark:from-brand-900/20 dark:to-brand-800/10 mb-4 flex items-center justify-center">
-                  <span className="text-brand-400 group-hover:scale-110 transition-transform duration-500 opacity-20 group-hover:opacity-40 font-black text-6xl">
+                  <span className="text-brand-700 dark:text-brand-400 group-hover:scale-110 transition-transform duration-500 opacity-20 group-hover:opacity-40 font-black text-6xl">
                     {post.title.charAt(0)}
                   </span>
                 </div>
                 {post.category?.slug && (
-                  <span className="inline-block px-2 py-0.5 rounded-full bg-brand-500/10 text-brand-500 text-[10px] font-bold uppercase tracking-widest mb-3 capitalize">
+                  <span className="inline-block px-2 py-0.5 rounded-full bg-brand-100 dark:bg-brand-500/10 text-brand-800 dark:text-brand-400 text-[10px] font-bold uppercase tracking-widest mb-3 capitalize">
                     {post.category.slug.replace(/-/g, ' ')}
                   </span>
                 )}
-                <h3 className="text-2xl font-bold mb-3 group-hover:text-brand-600 transition-colors">
+                <h3 className="text-2xl font-bold mb-3 group-hover:text-brand-700 dark:group-hover:text-brand-400 transition-colors">
                   {post.title}
                 </h3>
                 <p className="text-gray-500 dark:text-gray-400 line-clamp-3 leading-relaxed">
@@ -95,7 +99,7 @@ export default async function HomePage() {
                     ? `Part of the ${post.category.slug.replace(/-/g, ' ')} collection — click to read the full article.`
                     : 'Discover how to leverage the full power of Amber Fence in your production environment.'}
                 </p>
-                <div className="mt-6 flex items-center gap-2 text-brand-600 font-semibold text-sm">
+                <div className="mt-6 flex items-center gap-2 text-brand-700 dark:text-brand-400 font-semibold text-sm">
                   Read article
                   <span className="group-hover:translate-x-1 transition-transform">→</span>
                 </div>
@@ -131,7 +135,7 @@ export default async function HomePage() {
         </section>
       </main>
 
-      <footer className="relative z-10 py-12 border-t border-gray-100 dark:border-white/5 text-center text-sm text-gray-500">
+      <footer className="relative z-10 py-12 border-t border-gray-100 dark:border-[#e7dfd2] dark:border-white/5 text-center text-sm text-stone-500 dark:text-gray-500">
         &copy; {new Date().getFullYear()} Project Amber Fence. Built with Next.js & Sanity.
       </footer>
     </div>
