@@ -35,18 +35,18 @@
   color-scheme: light;
 }
 
-/* Dark theme: original palette, unchanged */
+/* Dark theme: warm charcoal + amber, cleaned up to match the light theme */
 [data-theme="dark"] {
-  --background: #08080f;
-  --foreground: #f0f0f5;
-  --glass-bg: rgba(255, 255, 255, 0.04);
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --sidebar-bg: rgba(10, 10, 18, 0.85);
-  --sidebar-border: rgba(255, 255, 255, 0.07);
-  --surface: rgba(255, 255, 255, 0.02);
-  --surface-border: rgba(255, 255, 255, 0.05);
-  --palette-bg: rgba(12, 12, 20, 0.95);
-  --code-bg: #232136;
+  --background: #131110;
+  --foreground: #f5f0e8;
+  --glass-bg: #1c1815;
+  --glass-border: #2e2822;
+  --sidebar-bg: rgba(23, 20, 18, 0.92);
+  --sidebar-border: #2a2521;
+  --surface: #1d1916;
+  --surface-border: #332c26;
+  --palette-bg: rgba(23, 20, 18, 0.98);
+  --code-bg: #1a1613;
   color-scheme: dark;
 }
 
@@ -79,6 +79,10 @@ body {
 
 [data-theme="light"] .glass {
   box-shadow: 0 8px 32px 0 rgba(120, 80, 20, 0.08);
+}
+
+[data-theme="dark"] .glass {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 8px 20px rgba(0, 0, 0, 0.25);
 }
 
 .animate-fade-in {

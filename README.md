@@ -29,7 +29,7 @@
 The site ships two themes driven by CSS variables in `src/app/globals.css`, switched via a `data-theme` attribute on `<html>`:
 
 - **Light** — warm paper background (`#faf7f1`), ink text, cream cards with soft borders, amber accents
-- **Dark** — the original near-black theme (`#08080f`) with amber accents
+- **Dark** — warm charcoal background (`#131110`), raised `#1c1815` cards with soft shadows, warm taupe muted text (`#c9c0b2` / `#a89f93`), amber accents — cleaned up from the original blue-black palette so both themes read as one family
 
 Tailwind's `dark:` variant is bound to `[data-theme="dark"]` (see `@custom-variant` in `globals.css`), so utilities respond to the toggle rather than only the OS setting. An inline script in the root layout resolves the theme before first paint — stored choice first, then system preference — so there's no flash of the wrong theme. Shiki renders code with dual themes (custom amber light theme + Rose Pine Moon for dark).
 

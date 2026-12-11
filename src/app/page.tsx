@@ -47,7 +47,7 @@ export default async function HomePage() {
             <span className="gradient-text">Vault</span>
           </h1>
           
-          <p className="max-w-2xl text-xl text-gray-600 dark:text-gray-400 leading-relaxed">
+          <p className="max-w-2xl text-xl text-gray-600 dark:text-[#c9c0b2] leading-relaxed">
             Your central hub for technical documentation, guides, and deep-dives.
             Find what you need, fast.
           </p>
@@ -61,7 +61,7 @@ export default async function HomePage() {
             </Link>
             <Link 
               href="/studio" 
-              className="px-8 py-4 bg-white dark:bg-white/5 hover:bg-amber-50 dark:hover:bg-white/10 border border-[#e7dfd2] dark:border-white/10 text-gray-700 dark:text-gray-300 font-bold rounded-2xl transition-all hover:scale-105 active:scale-95"
+              className="px-8 py-4 bg-white dark:bg-[#1d1916] hover:bg-amber-50 dark:hover:bg-[#262019] border border-[#e7dfd2] dark:border-[#332c26] text-gray-700 dark:text-[#d6cec2] font-bold rounded-2xl transition-all hover:scale-105 active:scale-95"
             >
               Open Studio
             </Link>
@@ -70,7 +70,7 @@ export default async function HomePage() {
 
         <div className="mb-8">
           <h2 className="text-xs font-bold uppercase tracking-widest text-brand-700 dark:text-brand-500 mb-2">Latest Articles</h2>
-          <p className="text-gray-500 dark:text-gray-400 text-sm">Dive into recently published guides and technical references.</p>
+          <p className="text-gray-500 dark:text-[#c9c0b2] text-sm">Dive into recently published guides and technical references.</p>
         </div>
         <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {posts.length > 0 ? (
@@ -87,14 +87,14 @@ export default async function HomePage() {
                   </span>
                 </div>
                 {post.category?.slug && (
-                  <span className="inline-block px-2 py-0.5 rounded-full bg-brand-100 dark:bg-brand-500/10 text-brand-800 dark:text-brand-400 text-[10px] font-bold uppercase tracking-widest mb-3 capitalize">
+                  <span className="inline-block px-2 py-0.5 rounded-full bg-brand-100 dark:bg-brand-500/[0.16] text-brand-800 dark:text-brand-300 text-[10px] font-bold uppercase tracking-widest mb-3 capitalize">
                     {post.category.slug.replace(/-/g, ' ')}
                   </span>
                 )}
                 <h3 className="text-2xl font-bold mb-3 group-hover:text-brand-700 dark:group-hover:text-brand-400 transition-colors">
                   {post.title}
                 </h3>
-                <p className="text-gray-500 dark:text-gray-400 line-clamp-3 leading-relaxed">
+                <p className="text-gray-500 dark:text-[#c9c0b2] line-clamp-3 leading-relaxed">
                   {post.category?.slug
                     ? `Part of the ${post.category.slug.replace(/-/g, ' ')} collection — click to read the full article.`
                     : 'Discover how to leverage the full power of Amber Fence in your production environment.'}
@@ -109,11 +109,11 @@ export default async function HomePage() {
             <>
               {/* Empty State / Placeholders */}
               {[1, 2, 3].map((i) => (
-                <div key={i} className="glass p-8 rounded-3xl opacity-50 border-dashed border-gray-300 dark:border-gray-800 animate-pulse">
-                  <div className="h-48 rounded-2xl bg-gray-100 dark:bg-gray-800 mb-6" />
-                  <div className="h-6 w-3/4 bg-gray-200 dark:bg-gray-700 rounded mb-4" />
-                  <div className="h-4 w-full bg-gray-100 dark:bg-gray-800 rounded mb-2" />
-                  <div className="h-4 w-5/6 bg-gray-100 dark:bg-gray-800 rounded" />
+                <div key={i} className="glass p-8 rounded-3xl opacity-50 border-dashed border-gray-300 dark:border-[#2e2822] animate-pulse">
+                  <div className="h-48 rounded-2xl bg-gray-100 dark:bg-[#262019] mb-6" />
+                  <div className="h-6 w-3/4 bg-gray-200 dark:bg-[#332c26] rounded mb-4" />
+                  <div className="h-4 w-full bg-gray-100 dark:bg-[#262019] rounded mb-2" />
+                  <div className="h-4 w-5/6 bg-gray-100 dark:bg-[#262019] rounded" />
                 </div>
               ))}
               <div className="col-span-full mt-8 p-6 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 text-amber-800 dark:text-amber-200 transition-all animate-fade-in">
@@ -135,7 +135,7 @@ export default async function HomePage() {
         </section>
       </main>
 
-      <footer className="relative z-10 py-12 border-t border-gray-100 dark:border-[#e7dfd2] dark:border-white/5 text-center text-sm text-stone-500 dark:text-gray-500">
+      <footer className="relative z-10 py-12 border-t border-gray-100 dark:border-[#e7dfd2] dark:border-[#2a2521] text-center text-sm text-stone-500 dark:text-[#a89f93]">
         &copy; {new Date().getFullYear()} Project Amber Fence. Built with Next.js & Sanity.
       </footer>
     </div>

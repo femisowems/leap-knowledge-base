@@ -23,7 +23,7 @@ export default async function DocsLanding() {
         <span className="gradient-text">Knowledge Vault</span>
       </h1>
       
-      <p className="text-xl text-stone-600 dark:text-gray-400 mb-12 leading-relaxed max-w-2xl">
+      <p className="text-xl text-stone-600 dark:text-[#c9c0b2] mb-12 leading-relaxed max-w-2xl">
         Explore our comprehensive documentation Hub. From architectural overviews 
         to technical deep-dives, find everything you need to build with confidence.
       </p>
@@ -32,19 +32,19 @@ export default async function DocsLanding() {
         <div className="glass p-8 rounded-3xl group">
           <div className="text-4xl font-black mb-2 text-brand-700 dark:text-brand-500">{categories}</div>
           <div className="text-sm font-bold uppercase tracking-widest opacity-50 mb-4">Categories</div>
-          <p className="text-sm text-stone-500 dark:text-gray-500">Structured documentation across multiple domains.</p>
+          <p className="text-sm text-stone-500 dark:text-[#a89f93]">Structured documentation across multiple domains.</p>
         </div>
         <div className="glass p-8 rounded-3xl group">
           <div className="text-4xl font-black mb-2 text-brand-700 dark:text-brand-500">{articles}</div>
           <div className="text-sm font-bold uppercase tracking-widest opacity-50 mb-4">Articles</div>
-          <p className="text-sm text-stone-500 dark:text-gray-500">Deep-dives into specific features and workflows.</p>
+          <p className="text-sm text-stone-500 dark:text-[#a89f93]">Deep-dives into specific features and workflows.</p>
         </div>
       </div>
 
       <div className="mt-20 p-12 rounded-[2rem] bg-gradient-to-br from-brand-600/20 to-transparent border border-brand-500/10 relative overflow-hidden group">
         <div className="relative z-10">
           <h3 className="text-2xl font-bold mb-4">Getting Started?</h3>
-          <p className="text-stone-600 dark:text-gray-400 mb-8 max-w-lg">
+          <p className="text-stone-600 dark:text-[#c9c0b2] mb-8 max-w-lg">
             New here? Check out our quickstart guides in the sidebar to get up and running 
             in less than 5 minutes.
           </p>

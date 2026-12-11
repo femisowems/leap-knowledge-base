@@ -43,8 +43,8 @@ export function ThemeToggle() {
   const buttonClass = (value: Theme) =>
     `px-3 py-1.5 text-xs rounded-full transition-all ${
       theme === value
-        ? 'bg-brand-500 text-white font-semibold shadow-sm shadow-brand-500/30'
-        : 'text-stone-500 hover:text-stone-800 dark:text-gray-400 dark:hover:text-gray-200'
+        ? 'bg-brand-500 text-white dark:text-[#1c1206] font-semibold shadow-sm shadow-brand-500/30'
+        : 'text-stone-500 hover:text-stone-800 dark:text-[#c9c0b2] dark:hover:text-[#e8e0d2]'
     }`
 
   return (
